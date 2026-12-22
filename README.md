@@ -1,36 +1,48 @@
-# QA Academy: UI-тесты на Java и Selenium
+# QA Academy: Java və Selenium ilə UI testlər
 
-Учебный проект: автотесты для сайта [QA Practice Shop](https://desktop-99sc977.taile17cbf.ts.net:8443/).
+## Bu nədir?
 
-| Инструмент | Для чего нужен |
+Təsəvvür et ki, sənin bir **robotun** var. O, internet mağazasına girir və yoxlayır: hər şey düzgün işləyir?
+
+İnsan bunu hər gün əl ilə yoxlasa, yorular. Robot isə yorulmur. Robota verdiyimiz hər tapşırığın adı **test**dir.
+
+Robotun yoxladığı sayt: [QA Practice Shop](https://desktop-99sc977.taile17cbf.ts.net:8443/). Bu, tədris saytıdır, əsl mağaza deyil.
+
+| Alət | Sadə dildə |
 |---|---|
-| **Java** | Язык, на котором написаны тесты |
-| **Selenium** | Управляет браузером: открывает, кликает, вводит текст |
-| **JUnit** | Запускает тесты и проверяет результат |
-| **Maven** | Скачивает библиотеки и собирает проект |
+| **Java** | Robotla danışdığımız dil |
+| **Selenium** | Robotun əlləri: səhifə açır, düyməyə basır, yazı yazır |
+| **JUnit** | Müəllim: testləri işə salır və nəticəni yoxlayır |
+| **Maven** | Köməkçi: lazım olan alətləri internetdən gətirir |
 
-## Что нужно установить
+## Addım 1. Kompüterə nə quraşdırmaq lazımdır?
 
-1. **Java (JDK) 17 или новее**, например 21: [adoptium.net](https://adoptium.net/). На Windows при установке включите пункт **Set JAVA_HOME variable**.
+1. **Java (JDK) 17 və ya daha yenisi**, məsələn 21: [adoptium.net](https://adoptium.net/). Windows-da quraşdıranda **Set JAVA_HOME variable** bəndini seç.
 2. **Google Chrome**: [google.com/chrome](https://www.google.com/chrome/).
 3. **Git**: [git-scm.com/downloads](https://git-scm.com/downloads).
 
-Maven и ChromeDriver устанавливать не нужно: Maven скачает файл `mvnw` (он уже лежит в проекте), а драйвер подберёт Selenium.
+Maven və ChromeDriver quraşdırmaq lazım deyil. Layihədəki `mvnw` faylı Maven-i özü gətirir, Chrome üçün driveri isə Selenium özü tapır.
 
-Проверьте Java в новом окне терминала. Должна появиться версия 17 или больше:
+İndi yoxlayaq. **Yeni** terminal pəncərəsi aç və bunu yaz (Windows-da terminalın adı PowerShell-dir):
 
 ```bash
 java -version
 ```
 
-## Установка и первый запуск
+17 və ya daha böyük rəqəm görürsənsə, hər şey hazırdır.
+
+## Addım 2. Layihəni yüklə
+
+Birinci əmr layihəni yükləyir, ikinci əmr onun qovluğuna girir:
 
 ```bash
 git clone https://github.com/IdrakMir/qa-academy-ui.git
 cd qa-academy-ui
 ```
 
-macOS и Linux:
+## Addım 3. Robotu işə sal
+
+macOS və Linux:
 
 ```bash
 ./mvnw test
@@ -42,143 +54,152 @@ Windows (PowerShell):
 .\mvnw.cmd test
 ```
 
-Первый запуск дольше остальных: скачиваются библиотеки. `BUILD SUCCESS` в конце означает, что всё работает.
+Birinci dəfə bir az uzun çəkir, çünki alətlər yüklənir. Chrome özü açılıb-bağlanacaq. Ona toxunma, sadəcə bax.
 
-## Запуск тестов
+Sonda nə yazılıb?
 
-Команды для macOS и Linux. На Windows пишите `.\mvnw.cmd` вместо `./mvnw`.
+- `BUILD SUCCESS`: hər şey yaxşıdır ✅
+- `BUILD FAILURE`: robot problem tapdı ❌ Səbəbi `[ERROR]` yazılan sətirlərdə axtar.
 
-| Что запустить | Команда |
+## Başqa əmrlər
+
+Bu əmrlər macOS və Linux üçündür. Windows-da `./mvnw` əvəzinə `.\mvnw.cmd` yaz.
+
+| Nəyi işə salmaq istəyirəm? | Əmr |
 |---|---|
-| Все тесты | `./mvnw test` |
-| Только лёгкие | `./mvnw test -Dgroups=easy` |
-| Только сложные | `./mvnw test -Dgroups=hard` |
-| Один файл | `./mvnw test -Dtest=EasyTest` |
-| Один тест | `./mvnw test "-Dtest=EasyTest#openProduct"` |
-| Без окна браузера | `./mvnw test -Dheadless=true` |
+| Bütün testləri | `./mvnw test` |
+| Yalnız asanları | `./mvnw test -Dgroups=easy` |
+| Yalnız çətinləri | `./mvnw test -Dgroups=hard` |
+| Bir faylı | `./mvnw test -Dtest=EasyTest` |
+| Bir testi | `./mvnw test "-Dtest=EasyTest#openProduct"` |
+| Chrome pəncərəsi görünmədən | `./mvnw test -Dheadless=true` |
 
-В редакторе (IntelliJ IDEA или VS Code с расширением **Extension Pack for Java**) можно нажать зелёную кнопку рядом с тестом.
+Testi düymə ilə də işə salmaq olar. IntelliJ IDEA-da və ya VS Code-da (**Extension Pack for Java** əlavəsi ilə) testin yanındakı yaşıl düyməyə bas.
 
-Что означает итоговая строка `Tests run: 10, Failures: 0, Errors: 0, Skipped: 1`:
+Sonda belə bir sətir görəcəksən: `Tests run: 10, Failures: 0, Errors: 0, Skipped: 1`
 
-- **Tests run**: сколько тестов запускалось.
-- **Failures**: проверка не сошлась, возможно, найден баг.
-- **Errors**: тест сломался по дороге, например не нашёл элемент.
-- **Skipped**: тест пропущен. Без файла `.env` так будет с `CartTest`, это нормально.
+- **Tests run**: neçə test var idi.
+- **Failures**: yoxlama düz gəlmədi. Bəlkə də saytda səhv tapdın!
+- **Errors**: test yolda ilişdi, məsələn, düyməni tapmadı.
+- **Skipped**: test buraxıldı. `.env` faylı yoxdursa, `CartTest` buraxılır. Bu, normaldır.
 
-## Тест корзины: нужен аккаунт
+## Səbət testi üçün hesab lazımdır
 
-Корзина работает только после входа, поэтому для `CartTest` нужен свой учебный аккаунт.
+Səbət yalnız sayta daxil olandan sonra açılır. Ona görə `CartTest` üçün sənə tədris hesabı lazımdır.
 
-1. Зарегистрируйтесь [на сайте](https://desktop-99sc977.taile17cbf.ts.net:8443/register). Не вводите реальные данные и придумайте пароль, который больше нигде не используете.
-2. Скопируйте файл `.env.example` под именем `.env`:
+1. [Saytda qeydiyyatdan keç](https://desktop-99sc977.taile17cbf.ts.net:8443/register). Əsl məlumatlarını yazma. Başqa heç yerdə istifadə etmədiyin bir şifrə fikirləş.
+2. `.env.example` faylının surətini çıxar və adını `.env` qoy:
 
    ```bash
    cp .env.example .env
    ```
 
-3. Впишите почту и пароль **в `.env`**, а не в `.env.example`: образец публикуется на GitHub, и пароль увидят все.
-4. Запустите тест:
+3. E-poçtu və şifrəni **`.env` faylına** yaz.
+4. Testi işə sal:
 
    ```bash
    ./mvnw test -Dgroups=login
    ```
 
-Тест очищает корзину аккаунта. У каждого ученика должен быть свой аккаунт, иначе тесты будут мешать друг другу.
+> **Diqqət!** Şifrəni `.env.example` faylına və ya kodun içinə yazma. Onlar GitHub-a gedir və hamı görür. `.env` isə gizli fayldır, yalnız səndə qalır.
 
-## Что лежит в проекте
+Bu test hesabın səbətini boşaldır. Hər şagirdin öz hesabı olsun, yoxsa testlər bir-birinə mane olar.
+
+## Hansı fayl nə üçündür?
 
 ```text
 qa-academy-ui/
 ├── src/test/java/academy/
 │   ├── tests/
-│   │   ├── EasyTest.java       лёгкие тесты, начните отсюда
-│   │   ├── HardTest.java       сложные тесты
-│   │   └── CartTest.java       полный путь покупателя (нужен аккаунт)
+│   │   ├── EasyTest.java       asan testlər, BURADAN BAŞLA
+│   │   ├── HardTest.java       çətin testlər
+│   │   └── CartTest.java       robot əsl alıcı kimi davranır (hesab lazımdır)
 │   ├── pages/
-│   │   └── CatalogPage.java    страница каталога: где кнопки и как нажимать
-│   ├── BaseTest.java           открывает и закрывает браузер
-│   └── Config.java             адрес сайта, почта и пароль
-├── pom.xml                     список библиотек
-├── mvnw, mvnw.cmd, .mvn/       запуск Maven без установки
-└── .env.example                образец файла с настройками
+│   │   └── CatalogPage.java    mağazanın xəritəsi: hansı düymə haradadır
+│   ├── BaseTest.java           Chrome-u açır və bağlayır
+│   └── Config.java             saytın ünvanı, e-poçt və şifrə
+├── pom.xml                     lazım olan alətlərin siyahısı
+├── mvnw, mvnw.cmd, .mvn/       Maven-i quraşdırmadan işə salır
+└── .env.example                gizli .env faylı üçün nümunə
 ```
 
-## Что откуда берётся
+Bu sıra ilə oxu: `EasyTest` → `BaseTest` → `CatalogPage` → `HardTest` → `CartTest`.
+
+## Nə haradan gəlir?
 
 ```text
 .env  ──►  Config  ──►  BaseTest  ──►  EasyTest, HardTest, CartTest
-           адрес,       браузер,       сами проверки
-           пароль       ожидание            ▲
+           ünvan,       Chrome,        yoxlamalar
+           şifrə        gözləmək            ▲
                                             │
                         CatalogPage  ───────┘
-                        действия в каталоге
+                        mağazadakı hərəkətlər
 ```
 
-| Вижу в тесте | Откуда это |
+| Testdə bunu görürəm | Haradan gəlir? |
 |---|---|
-| `driver`, `wait`, `baseUrl`, `testId(...)` | Из `BaseTest`, потому что написано `extends BaseTest` |
-| `catalog.sortBy(...)`, `catalog.prices()` | Из `CatalogPage` |
-| `Config.email()` | Из `Config`, а он читает файл `.env` |
-| `"search-input"` | С сайта: атрибут `data-testid` в коде страницы |
-| `@Test`, `@BeforeEach`, `assertEquals` | Из библиотеки JUnit |
-| `ExpectedConditions`, `Select`, `By` | Из библиотеки Selenium |
+| `driver`, `wait`, `baseUrl`, `testId(...)` | `BaseTest` faylından, çünki `extends BaseTest` yazılıb |
+| `catalog.sortBy(...)`, `catalog.prices()` | `CatalogPage` faylından |
+| `Config.email()` | `Config` faylından, o isə `.env` faylını oxuyur |
+| `"search-input"` | Saytdan: düymənin ad kağızı, `data-testid` |
+| `@Test`, `@BeforeEach`, `assertEquals` | JUnit kitabxanasından |
+| `ExpectedConditions`, `Select`, `By` | Selenium kitabxanasından |
 
-Что происходит при запуске одного теста:
+Bir test işləyəndə nə baş verir?
 
-1. JUnit находит метод с `@Test`.
-2. Выполняется `openBrowser()` из `BaseTest`: открывается Chrome.
-3. Выполняется сам тест.
-4. Выполняется `closeBrowser()`: Chrome закрывается, даже если тест упал.
+1. JUnit üstündə `@Test` yazılan metodu tapır.
+2. `openBrowser()` işləyir: Chrome açılır.
+3. Testin özü işləyir.
+4. `closeBrowser()` işləyir: Chrome bağlanır, test uğursuz olsa belə.
 
-## Шпаргалка по командам
+## Robotun sözləri
 
-| Команда | Что делает |
+| Əmr | Robot nə edir? |
 |---|---|
-| `driver.get(url)` | Открывает страницу |
-| `driver.findElement(...)` | Находит один элемент. Если его нет, будет ошибка |
-| `driver.findElements(...)` | Находит все элементы. Если их нет, вернёт пустой список |
-| `.click()` | Нажимает |
-| `.sendKeys("текст")` | Печатает текст |
-| `.getText()` | Читает текст элемента |
-| `wait.until(...)` | Ждёт событие, но не дольше 10 секунд |
-| `visibilityOfElementLocated` | Элемент появился и виден |
-| `elementToBeClickable` | На элемент можно нажать |
-| `stalenessOf` | Старый элемент исчез со страницы |
-| `assertEquals(ожидали, получили)` | Значения равны |
-| `assertTrue(...)`, `assertFalse(...)` | Внутри правда или неправда |
+| `driver.get(url)` | Səhifəni açır |
+| `driver.findElement(...)` | Bir şey tapır. Tapmasa, xəta verir |
+| `driver.findElements(...)` | Hamısını tapır. Tapmasa, boş siyahı verir |
+| `.click()` | Basır |
+| `.sendKeys("yazı")` | Klaviaturada yazır |
+| `.getText()` | Yazını oxuyur |
+| `wait.until(...)` | Gözləyir, amma 10 saniyədən çox yox |
+| `visibilityOfElementLocated` | Görünənə qədər gözlə |
+| `elementToBeClickable` | Basmaq mümkün olana qədər gözlə |
+| `stalenessOf` | Köhnəsi yox olana qədər gözlə |
+| `assertEquals(gözlədiyim, aldığım)` | İki şey eynidir? |
+| `assertTrue(...)`, `assertFalse(...)` | Bu, doğrudur? Bu, yalandır? |
 
-Не используйте `Thread.sleep(5000)`: на быстром сайте вы теряете время, а на медленном тест всё равно упадёт.
+`Thread.sleep(5000)` yazma. Sayt tez açılsa, boş yerə gözləyirsən. Yavaş açılsa, test yenə uğursuz olur.
 
-## Какие тесты есть
+## Robotun tapşırıqları
 
-| Тест | Что проверяет | Чему учит |
+| Test | Nəyi yoxlayır? | Nə öyrənirik? |
 |---|---|---|
-| `mainPageOpens` | Открылась главная страница | Открыть сайт, дождаться элемента |
-| `searchFindsProduct` | Поиск находит нужные товары | Ввести текст, проверить список |
-| `searchWithoutResults` | Несуществующий товар не найден | Негативная проверка |
-| `changeLanguage` | Язык сайта переключается | Выпадающий список |
-| `openProduct` | Открылся именно выбранный товар | Сравнить две страницы |
-| `sortByPriceOnAllPages` | Сортировка верна на всех страницах | Page Object, цикл |
-| `filtersWorkTogetherAndReset` | Категория, цена и сброс вместе | Сценарий из нескольких шагов |
-| `productInNewTabMatchesCatalog` | Цена и название совпадают | Работа с вкладками |
-| `guestCannotOpenCart` | Гостя отправляет на вход | Проверка адреса и доступа |
-| `addChangeAndRemoveProduct` | Вход, корзина, сумма, удаление | Полный сценарий, данные из `.env` |
+| `mainPageOpens` | Sayt açılır | Saytı açmaq və gözləmək |
+| `searchFindsProduct` | Axtarış düzgün malları tapır | Yazı yazmaq, siyahını yoxlamaq |
+| `searchWithoutResults` | Olmayan mal tapılmır | Neqativ test |
+| `changeLanguage` | Saytın dili dəyişir | Açılan siyahı |
+| `openProduct` | Seçdiyimiz mal açılır | İki səhifəni müqayisə etmək |
+| `sortByPriceOnAllPages` | Qiymətlər bütün səhifələrdə düzgün düzülür | Page Object, təkrar (dövr) |
+| `filtersWorkTogetherAndReset` | Kateqoriya və qiymət birlikdə işləyir | Bir neçə addımlı test |
+| `productInNewTabMatchesCatalog` | Ad və qiymət hər yerdə eynidir | Chrome vərəqləri ilə işləmək |
+| `guestCannotOpenCart` | Qonaq səbəti aça bilmir | Ünvanı və icazəni yoxlamaq |
+| `addChangeAndRemoveProduct` | Giriş, səbət, pul, silmək | Alıcının bütün yolu, `.env` faylı |
 
-## Если что-то не работает
+## Bir şey işləmir?
 
-| Проблема | Решение |
+| Nə yazılıb? | Nə etməli? |
 |---|---|
-| `java: command not found`, `Unable to locate a Java Runtime` или `JAVA_HOME` | Установите JDK и откройте новое окно терминала |
-| `release version 17 not supported` | У вас старая Java, установите 17 или новее |
-| `Permission denied` для `mvnw` | Выполните `chmod +x mvnw` |
-| `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_REFUSED` | Откройте сайт вручную. Если он не открывается, напишите преподавателю |
-| `TimeoutException` | Элемент не появился за 10 секунд: проверьте локатор и интернет |
-| Тест упал, а код вы не меняли | Проверьте то же самое руками: возможно, вы нашли баг на сайте |
+| `java: command not found`, `Unable to locate a Java Runtime` və ya `JAVA_HOME` | Java-nı quraşdır və yeni terminal pəncərəsi aç |
+| `release version 17 not supported` | Java köhnədir. 17 və ya daha yenisini quraşdır |
+| `Permission denied` (`mvnw` üçün) | Bunu yaz: `chmod +x mvnw` |
+| `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_REFUSED` | Saytı özün aç. Açılmırsa, müəllimə yaz |
+| `TimeoutException` | Robot 10 saniyə gözlədi, amma tapmadı. Adı (`data-testid`) və interneti yoxla |
+| Kodu dəyişməmisən, amma test uğursuz oldu | Eyni şeyi saytda əl ilə yoxla. Bəlkə də səhv tapdın! |
 
-## Задания для практики
+## Özün yoxla: tapşırıqlar
 
-1. Напишите тест: фильтр «★ 4+» оставляет только товары с рейтингом от 4.
-2. Напишите тест: галочка «Только в наличии» уменьшает число в надписи «Найдено».
-3. Добавьте в `CatalogPage` метод `search(String text)` и используйте его в новом тесте.
-4. Проверьте сортировку «Цена ↓» на всех страницах.
+1. Test yaz: «★ 4+» filtrindən sonra yalnız reytinqi 4 və daha yuxarı olan mallar qalır.
+2. Test yaz: «Только в наличии» (yalnız satışda olanlar) seçiləndə «Найдено» yazısındakı rəqəm azalır.
+3. `CatalogPage` faylına `search(String text)` metodunu əlavə et və onu yeni testdə istifadə et.
+4. «Цена ↓» (bahadan ucuza) sıralamasını bütün səhifələrdə yoxla.
