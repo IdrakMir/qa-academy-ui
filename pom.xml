@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml - паспорт проекта. Его читает Maven: программа, которая
+  скачивает библиотеки, собирает код и запускает тесты.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Имя и версия нашего проекта -->
+    <groupId>academy</groupId>
+    <artifactId>qa-academy-ui</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <!-- Нужна Java 17 или новее -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- UTF-8, чтобы русские буквы в коде читались правильно -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- Библиотеки. Maven сам скачает их из интернета при первом запуске -->
+    <dependencies>
+        <!-- Selenium управляет браузером: открывает страницы, кликает, вводит текст -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.55.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- JUnit запускает тесты. Отсюда берутся @Test, @BeforeEach и assertEquals -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- dotenv читает настройки из файла .env -->
+        <dependency>
+            <groupId>io.github.cdimascio</groupId>
+            <artifactId>dotenv-java</artifactId>
+            <version>3.3.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Собирает код -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.16.0</version>
+            </plugin>
+            <!-- Запускает тесты: все классы, имя которых заканчивается на Test -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.7.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

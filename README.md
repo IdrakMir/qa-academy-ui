@@ -1,174 +1,184 @@
-# QA Academy: UI-тесты на Selenium
+# QA Academy: UI-тесты на Java и Selenium
 
 Учебный проект: автотесты для сайта [QA Practice Shop](https://desktop-99sc977.taile17cbf.ts.net:8443/).
-Используем **Python**, **Selenium** (управляет браузером) и **pytest** (запускает тесты).
+
+| Инструмент | Для чего нужен |
+|---|---|
+| **Java** | Язык, на котором написаны тесты |
+| **Selenium** | Управляет браузером: открывает, кликает, вводит текст |
+| **JUnit** | Запускает тесты и проверяет результат |
+| **Maven** | Скачивает библиотеки и собирает проект |
 
 ## Что нужно установить
 
-1. **Python 3.10 или новее**: [python.org/downloads](https://www.python.org/downloads/). На Windows при установке поставьте галочку **Add Python to PATH**.
+1. **Java (JDK) 17 или новее**, например 21: [adoptium.net](https://adoptium.net/). На Windows при установке включите пункт **Set JAVA_HOME variable**.
 2. **Google Chrome**: [google.com/chrome](https://www.google.com/chrome/).
 3. **Git**: [git-scm.com/downloads](https://git-scm.com/downloads).
 
-ChromeDriver скачивать не нужно, Selenium подберёт его сам.
+Maven и ChromeDriver устанавливать не нужно: Maven скачает файл `mvnw` (он уже лежит в проекте), а драйвер подберёт Selenium.
 
-## Установка проекта
+Проверьте Java в новом окне терминала. Должна появиться версия 17 или больше:
 
-Откройте терминал (на Windows: PowerShell) и выполняйте команды по очереди.
+```bash
+java -version
+```
 
-**1. Скачайте проект и зайдите в его папку**
+## Установка и первый запуск
 
 ```bash
 git clone https://github.com/IdrakMir/qa-academy-ui.git
 cd qa-academy-ui
 ```
 
-**2. Создайте виртуальное окружение** (отдельное место для библиотек этого проекта)
-
 macOS и Linux:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+./mvnw test
 ```
 
-Windows:
+Windows (PowerShell):
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
+.\mvnw.cmd test
 ```
 
-В начале строки терминала появится `(.venv)`. Окружение нужно активировать каждый раз, когда вы открываете новый терминал.
-
-**3. Установите библиотеки**
-
-```bash
-python -m pip install -r requirements.txt
-```
+Первый запуск дольше остальных: скачиваются библиотеки. `BUILD SUCCESS` в конце означает, что всё работает.
 
 ## Запуск тестов
 
+Команды для macOS и Linux. На Windows пишите `.\mvnw.cmd` вместо `./mvnw`.
+
 | Что запустить | Команда |
 |---|---|
-| Все тесты | `pytest` |
-| Только лёгкие | `pytest -m easy` |
-| Только сложные | `pytest -m hard` |
-| Один файл | `pytest tests/test_1_easy.py` |
-| Один тест | `pytest -k test_open_product` |
-| Без окна браузера | `pytest --headless` |
+| Все тесты | `./mvnw test` |
+| Только лёгкие | `./mvnw test -Dgroups=easy` |
+| Только сложные | `./mvnw test -Dgroups=hard` |
+| Один файл | `./mvnw test -Dtest=EasyTest` |
+| Один тест | `./mvnw test "-Dtest=EasyTest#openProduct"` |
+| Без окна браузера | `./mvnw test -Dheadless=true` |
 
-Что означает результат:
+В редакторе (IntelliJ IDEA или VS Code с расширением **Extension Pack for Java**) можно нажать зелёную кнопку рядом с тестом.
 
-- `PASSED`: тест прошёл.
-- `FAILED`: проверка не сошлась. Причина написана в строках, которые начинаются с `E`.
-- `SKIPPED`: тест пропущен. Без файла `.env` так будет с тестом корзины, это нормально.
+Что означает итоговая строка `Tests run: 10, Failures: 0, Errors: 0, Skipped: 1`:
+
+- **Tests run**: сколько тестов запускалось.
+- **Failures**: проверка не сошлась, возможно, найден баг.
+- **Errors**: тест сломался по дороге, например не нашёл элемент.
+- **Skipped**: тест пропущен. Без файла `.env` так будет с `CartTest`, это нормально.
 
 ## Тест корзины: нужен аккаунт
 
-Корзина работает только после входа, поэтому для `tests/test_3_cart.py` нужен свой учебный аккаунт.
+Корзина работает только после входа, поэтому для `CartTest` нужен свой учебный аккаунт.
 
 1. Зарегистрируйтесь [на сайте](https://desktop-99sc977.taile17cbf.ts.net:8443/register). Не вводите реальные данные и придумайте пароль, который больше нигде не используете.
 2. Скопируйте файл `.env.example` под именем `.env`:
-
-   macOS и Linux:
 
    ```bash
    cp .env.example .env
    ```
 
-   Windows:
-
-   ```powershell
-   copy .env.example .env
-   ```
-
-3. Впишите в `.env` почту и пароль этого аккаунта.
+3. Впишите почту и пароль **в `.env`**, а не в `.env.example`: образец публикуется на GitHub, и пароль увидят все.
 4. Запустите тест:
 
    ```bash
-   pytest -m login
+   ./mvnw test -Dgroups=login
    ```
 
 Тест очищает корзину аккаунта. У каждого ученика должен быть свой аккаунт, иначе тесты будут мешать друг другу.
-
-Файл `.env` не попадает в git. Никогда не пишите пароли прямо в коде.
 
 ## Что лежит в проекте
 
 ```text
 qa-academy-ui/
-├── tests/
-│   ├── test_1_easy.py      лёгкие тесты, начните отсюда
-│   ├── test_2_hard.py      сложные тесты
-│   └── test_3_cart.py      полный сценарий покупателя (нужен аккаунт)
-├── pages/
-│   └── catalog_page.py     Page Object: локаторы и действия каталога
-├── conftest.py             открывает и закрывает браузер для каждого теста
-├── pytest.ini              настройки pytest
-├── requirements.txt        список библиотек
-└── .env.example            образец файла с настройками
+├── src/test/java/academy/
+│   ├── tests/
+│   │   ├── EasyTest.java       лёгкие тесты, начните отсюда
+│   │   ├── HardTest.java       сложные тесты
+│   │   └── CartTest.java       полный путь покупателя (нужен аккаунт)
+│   ├── pages/
+│   │   └── CatalogPage.java    страница каталога: где кнопки и как нажимать
+│   ├── BaseTest.java           открывает и закрывает браузер
+│   └── Config.java             адрес сайта, почта и пароль
+├── pom.xml                     список библиотек
+├── mvnw, mvnw.cmd, .mvn/       запуск Maven без установки
+└── .env.example                образец файла с настройками
 ```
+
+## Что откуда берётся
+
+```text
+.env  ──►  Config  ──►  BaseTest  ──►  EasyTest, HardTest, CartTest
+           адрес,       браузер,       сами проверки
+           пароль       ожидание            ▲
+                                            │
+                        CatalogPage  ───────┘
+                        действия в каталоге
+```
+
+| Вижу в тесте | Откуда это |
+|---|---|
+| `driver`, `wait`, `baseUrl`, `testId(...)` | Из `BaseTest`, потому что написано `extends BaseTest` |
+| `catalog.sortBy(...)`, `catalog.prices()` | Из `CatalogPage` |
+| `Config.email()` | Из `Config`, а он читает файл `.env` |
+| `"search-input"` | С сайта: атрибут `data-testid` в коде страницы |
+| `@Test`, `@BeforeEach`, `assertEquals` | Из библиотеки JUnit |
+| `ExpectedConditions`, `Select`, `By` | Из библиотеки Selenium |
+
+Что происходит при запуске одного теста:
+
+1. JUnit находит метод с `@Test`.
+2. Выполняется `openBrowser()` из `BaseTest`: открывается Chrome.
+3. Выполняется сам тест.
+4. Выполняется `closeBrowser()`: Chrome закрывается, даже если тест упал.
+
+## Шпаргалка по командам
+
+| Команда | Что делает |
+|---|---|
+| `driver.get(url)` | Открывает страницу |
+| `driver.findElement(...)` | Находит один элемент. Если его нет, будет ошибка |
+| `driver.findElements(...)` | Находит все элементы. Если их нет, вернёт пустой список |
+| `.click()` | Нажимает |
+| `.sendKeys("текст")` | Печатает текст |
+| `.getText()` | Читает текст элемента |
+| `wait.until(...)` | Ждёт событие, но не дольше 10 секунд |
+| `visibilityOfElementLocated` | Элемент появился и виден |
+| `elementToBeClickable` | На элемент можно нажать |
+| `stalenessOf` | Старый элемент исчез со страницы |
+| `assertEquals(ожидали, получили)` | Значения равны |
+| `assertTrue(...)`, `assertFalse(...)` | Внутри правда или неправда |
+
+Не используйте `Thread.sleep(5000)`: на быстром сайте вы теряете время, а на медленном тест всё равно упадёт.
 
 ## Какие тесты есть
 
-**Лёгкие**
-
 | Тест | Что проверяет | Чему учит |
 |---|---|---|
-| `test_main_page_opens` | Открылась главная страница | Открыть сайт, дождаться элемента |
-| `test_search_finds_product` | Поиск находит нужные товары | Ввести текст, нажать, проверить список |
-| `test_search_without_results` | Несуществующий товар не найден | Негативная проверка |
-| `test_change_language` | Язык сайта переключается | Выпадающий список `Select` |
-| `test_open_product` | Открылся именно выбранный товар | Сравнить данные двух страниц |
-
-**Сложные**
-
-| Тест | Что проверяет | Чему учит |
-|---|---|---|
-| `test_sort_by_price_on_all_pages` | Сортировка верна на всех страницах | Page Object, цикл по страницам |
-| `test_filters_work_together_and_reset` | Категория, цена и сброс работают вместе | Сценарий из нескольких шагов |
-| `test_product_in_new_tab_matches_catalog` | Цена и название совпадают | Работа с вкладками |
-| `test_guest_cannot_open_cart` | Гостя отправляет на страницу входа | Проверка адреса и доступа |
-| `test_add_change_and_remove_product` | Вход, добавление, сумма, удаление | Полный сценарий, данные из `.env` |
-
-## Главное за одну минуту
-
-**Как найти элемент.** Нажмите на него правой кнопкой мыши, выберите «Просмотреть код» и найдите `data-testid`:
-
-```python
-driver.find_element(By.CSS_SELECTOR, "[data-testid='search-input']")
-```
-
-**Как подождать элемент.** Товары приходят с сервера не сразу. Ожидание продолжается ровно столько, сколько нужно, но не дольше 10 секунд:
-
-```python
-wait = WebDriverWait(driver, 10)
-wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-testid='product-card']")))
-```
-
-Не используйте `time.sleep(5)`: на быстром сайте вы теряете время, а на медленном тест всё равно упадёт.
-
-**Как проверить результат.** Если условие после `assert` неверно, тест падает:
-
-```python
-assert title.text == expected_name
-```
+| `mainPageOpens` | Открылась главная страница | Открыть сайт, дождаться элемента |
+| `searchFindsProduct` | Поиск находит нужные товары | Ввести текст, проверить список |
+| `searchWithoutResults` | Несуществующий товар не найден | Негативная проверка |
+| `changeLanguage` | Язык сайта переключается | Выпадающий список |
+| `openProduct` | Открылся именно выбранный товар | Сравнить две страницы |
+| `sortByPriceOnAllPages` | Сортировка верна на всех страницах | Page Object, цикл |
+| `filtersWorkTogetherAndReset` | Категория, цена и сброс вместе | Сценарий из нескольких шагов |
+| `productInNewTabMatchesCatalog` | Цена и название совпадают | Работа с вкладками |
+| `guestCannotOpenCart` | Гостя отправляет на вход | Проверка адреса и доступа |
+| `addChangeAndRemoveProduct` | Вход, корзина, сумма, удаление | Полный сценарий, данные из `.env` |
 
 ## Если что-то не работает
 
 | Проблема | Решение |
 |---|---|
-| `pytest: command not found` или «не является командой» | Активируйте окружение (шаг 2 установки) |
-| `No module named selenium` | Активируйте окружение и повторите шаг 3 |
-| Windows запрещает запуск `Activate.ps1` | Выполните `Set-ExecutionPolicy -Scope Process RemoteSigned` и активируйте снова |
-| `NoSuchDriverException` | Проверьте интернет: при первом запуске Selenium может скачивать драйвер |
+| `java: command not found`, `Unable to locate a Java Runtime` или `JAVA_HOME` | Установите JDK и откройте новое окно терминала |
+| `release version 17 not supported` | У вас старая Java, установите 17 или новее |
+| `Permission denied` для `mvnw` | Выполните `chmod +x mvnw` |
 | `ERR_NAME_NOT_RESOLVED`, `ERR_CONNECTION_REFUSED` | Откройте сайт вручную. Если он не открывается, напишите преподавателю |
-| `TimeoutException` | Элемент не появился за 10 секунд: проверьте локатор и скорость интернета |
+| `TimeoutException` | Элемент не появился за 10 секунд: проверьте локатор и интернет |
 | Тест упал, а код вы не меняли | Проверьте то же самое руками: возможно, вы нашли баг на сайте |
 
 ## Задания для практики
 
 1. Напишите тест: фильтр «★ 4+» оставляет только товары с рейтингом от 4.
 2. Напишите тест: галочка «Только в наличии» уменьшает число в надписи «Найдено».
-3. Добавьте в `CatalogPage` метод `search(text)` и используйте его в новом тесте.
+3. Добавьте в `CatalogPage` метод `search(String text)` и используйте его в новом тесте.
 4. Проверьте сортировку «Цена ↓» на всех страницах.
