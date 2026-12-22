@@ -1,42 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  pom.xml - паспорт проекта. Его читает Maven: программа, которая
-  скачивает библиотеки, собирает код и запускает тесты.
+  POM.XML = ALIŞ-VERİŞ SİYAHISI.
+  Burada yazılıb: layihəyə hansı hazır alətlər (kitabxanalar) lazımdır.
+  Bu siyahını Maven oxuyur. Maven = köməkçi: alətləri internetdən gətirir,
+  kodu yığır və testləri işə salır.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Имя и версия нашего проекта -->
+    <!-- Layihəmizin adı və versiyası -->
     <groupId>academy</groupId>
     <artifactId>qa-academy-ui</artifactId>
     <version>1.0</version>
 
     <properties>
-        <!-- Нужна Java 17 или новее -->
+        <!-- Java 17 və ya daha yenisi lazımdır -->
         <maven.compiler.release>17</maven.compiler.release>
-        <!-- UTF-8, чтобы русские буквы в коде читались правильно -->
+        <!-- UTF-8: ə, ş, ç, ğ kimi hərflər düzgün oxunsun -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- Библиотеки. Maven сам скачает их из интернета при первом запуске -->
+    <!-- Alətlər. Birinci dəfə işə salanda Maven onları özü gətirir -->
     <dependencies>
-        <!-- Selenium управляет браузером: открывает страницы, кликает, вводит текст -->
+        <!-- Selenium = robotun əlləri: səhifə açır, düyməyə basır, yazı yazır -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>4.55.0</version>
             <scope>test</scope>
         </dependency>
-        <!-- JUnit запускает тесты. Отсюда берутся @Test, @BeforeEach и assertEquals -->
+        <!-- JUnit = müəllim: testləri işə salır və nəticəni yoxlayır. @Test və assertEquals buradandır -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>6.1.3</version>
             <scope>test</scope>
         </dependency>
-        <!-- dotenv читает настройки из файла .env -->
+        <!-- dotenv = gizli .env faylını oxuyur (e-poçt və şifrə) -->
         <dependency>
             <groupId>io.github.cdimascio</groupId>
             <artifactId>dotenv-java</artifactId>
@@ -47,13 +49,13 @@
 
     <build>
         <plugins>
-            <!-- Собирает код -->
+            <!-- Kodu yığır: Java-nı kompüterin başa düşdüyü dilə çevirir -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.16.0</version>
             </plugin>
-            <!-- Запускает тесты: все классы, имя которых заканчивается на Test -->
+            <!-- Testləri işə salır: adı Test ilə bitən faylları tapır -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

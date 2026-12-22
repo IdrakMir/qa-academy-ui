@@ -1,149 +1,152 @@
 package academy.tests;
 
-// import static позволяет писать assertEquals(...) вместо Assertions.assertEquals(...)
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+// Bu üç alət nəticəni yoxlayır. JUnit kitabxanasından gəlir.
+import static org.junit.jupiter.api.Assertions.assertEquals; // iki şey eynidir?
+import static org.junit.jupiter.api.Assertions.assertFalse;  // bu, yalandır?
+import static org.junit.jupiter.api.Assertions.assertTrue;   // bu, doğrudur?
 
-import java.util.List;
+import java.util.List; // siyahı
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
+import org.junit.jupiter.api.DisplayName; // testə aydın ad vermək üçün
+import org.junit.jupiter.api.Tag;         // testə etiket yapışdırmaq üçün
+import org.junit.jupiter.api.Test;        // "bu, testdir" demək üçün
+import org.openqa.selenium.By;            // elementin ünvanı
+import org.openqa.selenium.WebElement;    // səhifədə bir şey: düymə, xana, yazı
+import org.openqa.selenium.support.ui.ExpectedConditions; // "nəyi gözləyirik?"
+import org.openqa.selenium.support.ui.Select;             // açılan siyahı üçün
 
-import academy.BaseTest;
+import academy.BaseTest; // Chrome-u açan və bağlayan fayl
 
 /**
- * ЛЁГКИЕ ТЕСТЫ. Начните с этого файла.
+ * ASAN TESTLƏR. BURADAN BAŞLA!
  *
- * Каждый тест состоит из трёх шагов:
- *   1. ПОДГОТОВКА - открыть страницу
- *   2. ДЕЙСТВИЕ   - нажать или ввести
- *   3. ПРОВЕРКА   - assert... сравнивает результат с ожиданием
+ * Test nədir? Robota verdiyimiz tapşırıq. Hər tapşırıqda 3 addım var:
+ *   1. HAZIRLIQ - saytı aç
+ *   2. HƏRƏKƏT  - nəsə yaz və ya bas
+ *   3. YOXLAMA  - gözlədiyimiz oldu?
  *
- * Откуда что берётся:
- *   driver, wait, baseUrl, testId(...)  - из BaseTest (потому что extends BaseTest)
- *   @Test, assertEquals, assertTrue     - из библиотеки JUnit
- *   ExpectedConditions, Select          - из библиотеки Selenium
+ * Nə haradan gəlir?
+ *   driver (robot), wait (saat), baseUrl (ünvan), testId (ad)  -> BaseTest faylından
+ *   @Test, assertEquals, assertTrue                            -> JUnit-dən
+ *   ExpectedConditions, Select                                 -> Selenium-dan
  */
-@Tag("easy") // метка: можно запустить только лёгкие тесты
-class EasyTest extends BaseTest {
+@Tag("easy") // etiket: "asan". Yalnız asanları işə salmaq üçün: ./mvnw test -Dgroups=easy
+class EasyTest extends BaseTest { // extends = BaseTest-də nə varsa, burada da var
 
     /**
-     * Зачем: если главная страница не открывается, остальное проверять нет смысла.
+     * TAPŞIRIQ 1: Sayt açılır?
+     * Niyə? Mağazanın qapısı açılmırsa, içəridə yoxlamağa heç nə yoxdur.
      */
-    @Test // говорит JUnit: этот метод - тест, его надо запустить
-    @DisplayName("Главная страница открывается") // понятное имя теста
+    @Test // JUnit-ə deyirik: "bu, testdir, işə sal"
+    @DisplayName("Əsas səhifə açılır")
     void mainPageOpens() {
-        // 1. Подготовка: открываем сайт
+        // 1. HAZIRLIQ: robot saytı açır
         driver.get(baseUrl);
 
-        // 2. Ждём первый товар. Товары приходят с сервера не сразу,
-        //    поэтому без ожидания тест искал бы их слишком рано и упал.
+        // 2. GÖZLƏYİRİK: ilk mal görünsün. Mallar bir az gec gəlir.
         wait.until(ExpectedConditions.visibilityOfElementLocated(testId("product-card")));
 
-        // 3. Проверка. assertEquals(что ожидаем, что получили)
-        assertEquals("QA Practice Shop", driver.getTitle()); // getTitle - название вкладки
-        // assertTrue проходит, если внутри скобок правда
-        assertTrue(driver.findElement(testId("logo")).isDisplayed());
+        // 3. YOXLAMA: assertEquals(nə gözləyirik, nə aldıq)
+        assertEquals("QA Practice Shop", driver.getTitle()); // getTitle = Chrome vərəqinin adı
+        assertTrue(driver.findElement(testId("logo")).isDisplayed()); // loqo görünür?
     }
 
     /**
-     * Зачем: покупатель ищет товар и должен увидеть только подходящие.
+     * TAPŞIRIQ 2: Axtarış işləyir?
+     * Niyə? "Webcam" axtaran adama yalnız veb-kameralar göstərilməlidir.
      */
     @Test
-    @DisplayName("Поиск Webcam показывает только веб-камеры")
+    @DisplayName("Webcam axtaranda yalnız veb-kameralar çıxır")
     void searchFindsProduct() {
         driver.get(baseUrl);
-        // Запоминаем надпись "Найдено", чтобы потом понять, что список обновился
+        // "Найдено: ..." yazısını yadda saxlayırıq. Sonra bu yazı dəyişəcək.
         WebElement oldCounter = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(testId("results-count")));
 
-        // sendKeys печатает текст в поле, click нажимает кнопку
-        driver.findElement(testId("search-input")).sendKeys("Webcam");
-        driver.findElement(testId("search-submit")).click();
+        driver.findElement(testId("search-input")).sendKeys("Webcam"); // xanaya yaz
+        driver.findElement(testId("search-submit")).click();           // axtar düyməsinə bas
 
-        // Ждём, пока исчезнет старый список и появится новый.
-        // Иначе можно случайно проверить товары, которые были ДО поиска.
+        // Köhnə mallar getsin, yeniləri gəlsin. Yoxsa robot köhnə mallara baxar.
         wait.until(ExpectedConditions.stalenessOf(oldCounter));
         wait.until(ExpectedConditions.visibilityOfElementLocated(testId("product-name")));
 
-        // findElement находит один элемент, findElements - список всех
+        // findElement = birini tap. findElements = hamısını tap.
         List<WebElement> names = driver.findElements(testId("product-name"));
-        assertFalse(names.isEmpty()); // список не пустой
-        for (WebElement name : names) { // проверяем каждое название по очереди
-            // toLowerCase делает буквы маленькими, чтобы Webcam и webcam считались одинаковыми
-            assertTrue(name.getText().toLowerCase().contains("webcam"));
+        assertFalse(names.isEmpty()); // siyahı boş deyil, yəni nəsə tapıldı
+        for (WebElement name : names) { // hər ada bir-bir baxırıq
+            // toLowerCase = hərfləri kiçik et. Onda Webcam və webcam eyni olur.
+            assertTrue(name.getText().toLowerCase().contains("webcam")); // adında webcam var?
         }
     }
 
     /**
-     * Негативный тест: проверяем, что сайт правильно ведёт себя, когда товара НЕТ.
+     * TAPŞIRIQ 3: Olmayan malı axtaraq.
+     * Niyə? Mal yoxdursa, sayt bunu düzgün deməlidir. Belə testə "neqativ test" deyirlər.
      */
     @Test
-    @DisplayName("Несуществующий товар не находится")
+    @DisplayName("Olmayan mal tapılmır")
     void searchWithoutResults() {
         driver.get(baseUrl);
+        // elementToBeClickable = xana hazır olsun, ona basmaq mümkün olsun
         WebElement search = wait.until(
                 ExpectedConditions.elementToBeClickable(testId("search-input")));
 
-        search.sendKeys("такого товара нет 12345");
+        search.sendKeys("такого товара нет 12345"); // uydurma ad: belə mal yoxdur
         driver.findElement(testId("search-submit")).click();
 
-        // Сайт должен показать сообщение "ничего не найдено"
+        // Sayt "heç nə tapılmadı" yazısını göstərməlidir
         WebElement message = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(testId("empty-results")));
-        assertFalse(message.getText().isEmpty()); // в сообщении есть текст
-        assertTrue(driver.findElements(testId("product-card")).isEmpty()); // товаров нет
+        assertFalse(message.getText().isEmpty()); // yazı boş deyil
+        assertTrue(driver.findElements(testId("product-card")).isEmpty()); // heç bir mal yoxdur
     }
 
     /**
-     * Зачем: на сайте три языка, и переключатель должен менять тексты.
+     * TAPŞIRIQ 4: Saytın dili dəyişir?
+     * Niyə? Saytda 3 dil var. Dili dəyişəndə yazılar da dəyişməlidir.
      */
     @Test
-    @DisplayName("Язык меняется: Войти -> Log in")
+    @DisplayName("Dil dəyişir: Войти -> Log in")
     void changeLanguage() {
         driver.get(baseUrl);
-        // Сохраняем локатор в переменную, потому что он нужен несколько раз
+        // Bu ünvan bir neçə dəfə lazımdır, ona görə ona ad verib saxlayırıq
         By loginLink = testId("login-link");
 
-        // Select - класс Selenium для выпадающих списков <select>
+        // Select = açılan siyahı ilə işləyən alət
         Select language = new Select(wait.until(
                 ExpectedConditions.elementToBeClickable(testId("lang-select"))));
 
-        // "ru" и "en" взяты с сайта: <option value="en">EN</option>
-        language.selectByValue("ru");
+        // "ru" və "en" saytın kodundan götürülüb: <option value="en">
+        language.selectByValue("ru"); // rus dilini seç
         wait.until(ExpectedConditions.textToBePresentInElementLocated(loginLink, "Войти"));
 
-        language.selectByValue("en");
+        language.selectByValue("en"); // ingilis dilini seç
         wait.until(ExpectedConditions.textToBePresentInElementLocated(loginLink, "Log in"));
 
-        assertEquals("Log in", driver.findElement(loginLink).getText());
+        assertEquals("Log in", driver.findElement(loginLink).getText()); // yazı ingiliscədir?
     }
 
     /**
-     * Зачем: клик по товару должен открыть именно его, а не другой товар.
+     * TAPŞIRIQ 5: Mala basanda HƏMİN mal açılır?
+     * Niyə? Alma seçən adama armud göstərmək olmaz.
      */
     @Test
-    @DisplayName("Клик открывает выбранный товар")
+    @DisplayName("Seçilən mal açılır")
     void openProduct() {
         driver.get(baseUrl);
-        // Если подходящих элементов несколько, Selenium берёт первый
+        // Səhifədə çox mal var. Selenium birincisini götürür.
         WebElement firstProduct = wait.until(
                 ExpectedConditions.elementToBeClickable(testId("product-name")));
 
-        // Название запоминаем ДО клика: после клика старая страница исчезнет
+        // Adı basmamışdan ƏVVƏL oxuyuruq, çünki basandan sonra bu səhifə gedəcək
         String expectedName = firstProduct.getText();
         firstProduct.click();
 
+        // Yeni səhifədə malın adını gözləyirik
         WebElement title = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(testId("product-title")));
-        assertEquals(expectedName, title.getText());
-        // getCurrentUrl - адрес открытой страницы, например .../products/34
+        assertEquals(expectedName, title.getText()); // iki ad eynidir?
+        // getCurrentUrl = yuxarıdakı ünvan. Məsələn: .../products/34
         assertTrue(driver.getCurrentUrl().contains("/products/"));
     }
 }

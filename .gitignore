@@ -1,12 +1,12 @@
-# Файлы, которые не должны попасть на GitHub
+# Bu fayllar GitHub-a GETMƏSİN
 
-# Пароли и личные настройки
+# Şifrə buradadır, gizlidir
 .env
 
-# Результаты сборки Maven
+# Maven bunu özü yaradır, göndərməyə ehtiyac yoxdur
 target/
 
-# Служебные папки редакторов и системы
+# Proqramların və kompüterin öz faylları
 .idea/
 .vscode/
 .settings/
@@ -15,6 +15,6 @@ target/
 *.iml
 .DS_Store
 
-# Осталось от Python-версии
+# Köhnə Python versiyasından qalıb
 .venv/
 __pycache__/

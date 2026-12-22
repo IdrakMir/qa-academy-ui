@@ -1,78 +1,78 @@
 package academy.pages;
 
 import java.time.Duration;
-import java.util.ArrayList;
+import java.util.ArrayList; // siyahı (içinə çox şey yığmaq olur)
 import java.util.List;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.By;                 // elementin ünvanı
+import org.openqa.selenium.JavascriptExecutor; // səhifəni sürüşdürmək üçün
+import org.openqa.selenium.WebDriver;          // robot
+import org.openqa.selenium.WebElement;         // səhifədə bir şey: düymə, xana, yazı
+import org.openqa.selenium.support.ui.ExpectedConditions; // "nəyi gözləyirik?"
+import org.openqa.selenium.support.ui.Select;             // açılan siyahı ilə işləmək üçün
+import org.openqa.selenium.support.ui.WebDriverWait;      // səbirli saat
 
-import academy.BaseTest;
+import academy.BaseTest; // testId metodu oradadır
 
 /**
- * СТРАНИЦА КАТАЛОГА (этот приём называется Page Object).
+ * CATALOGPAGE = MAĞAZA SƏHİFƏSİNİN XƏRİTƏSİ.
  *
- * Идея: один класс описывает одну страницу сайта. Здесь лежит "КАК нажать",
- * а в тесте остаётся "ЧТО сделать": catalog.sortBy("price").
- * Поменялась кнопка на сайте - исправляем только этот файл.
+ * Bu nədir?       Burada yazılıb: hansı düymə haradadır və ona NECƏ basmaq lazımdır.
+ * Niyə lazımdır?  Test qısa və aydın olsun. Testdə sadəcə yazırıq: catalog.sortBy("price")
+ *                 Saytda düymə dəyişsə, yalnız BU faylı düzəldirik.
+ * Kim istifadə edir?  HardTest. CartTest isə yalnız toNumber metodunu götürür.
  *
- * Кто использует: HardTest.
+ * Bu üsulun adı "Page Object"dir: bir səhifə = bir fayl.
  */
 public class CatalogPage {
 
-    // ===== ЛОКАТОРЫ: где находятся элементы =====
-    // Имена в кавычках взяты из атрибутов data-testid на сайте.
-    private static final By CATEGORY = BaseTest.testId("category-select");   // список категорий
-    private static final By SORT = BaseTest.testId("sort-select");           // список сортировок
-    private static final By MIN_PRICE = BaseTest.testId("min-price");        // поле "Цена от"
-    private static final By MAX_PRICE = BaseTest.testId("max-price");        // поле "до"
-    private static final By PRICE_BUTTON = BaseTest.testId("price-apply");   // кнопка с галочкой
-    private static final By RESET_BUTTON = BaseTest.testId("filters-reset"); // кнопка сброса
-    private static final By COUNTER = BaseTest.testId("results-count");      // надпись "Найдено: 34"
-    private static final By CARD = BaseTest.testId("product-card");          // карточка товара
-    private static final By NAME = BaseTest.testId("product-name");          // название товара
-    private static final By PRICE = BaseTest.testId("product-price");        // цена товара
-    private static final By NEXT_PAGE = BaseTest.testId("page-next");        // кнопка "Вперёд"
+    // ===== 1. ÜNVANLAR: nə haradadır? =====
+    // Dırnaq içindəki adlar saytdan götürülüb (data-testid).
+    private static final By CATEGORY = BaseTest.testId("category-select");   // kateqoriya siyahısı
+    private static final By SORT = BaseTest.testId("sort-select");           // sıralama siyahısı
+    private static final By MIN_PRICE = BaseTest.testId("min-price");        // xana: ən az qiymət
+    private static final By MAX_PRICE = BaseTest.testId("max-price");        // xana: ən çox qiymət
+    private static final By PRICE_BUTTON = BaseTest.testId("price-apply");   // qiymət üçün ✓ düyməsi
+    private static final By RESET_BUTTON = BaseTest.testId("filters-reset"); // filtri silən düymə
+    private static final By COUNTER = BaseTest.testId("results-count");      // yazı: "Найдено: 34"
+    private static final By CARD = BaseTest.testId("product-card");          // malın kartı
+    private static final By NAME = BaseTest.testId("product-name");          // malın adı
+    private static final By PRICE = BaseTest.testId("product-price");        // malın qiyməti
+    private static final By NEXT_PAGE = BaseTest.testId("page-next");        // "növbəti səhifə" düyməsi
 
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+    private final WebDriver driver;   // robot
+    private final WebDriverWait wait; // səbirli saat
 
     /**
-     * Конструктор: выполняется, когда в тесте пишут new CatalogPage(driver).
-     * Получает браузер от теста, чтобы работать в том же самом окне.
+     * Xəritəni hazırlayır. Testdə "new CatalogPage(driver)" yazanda işləyir.
+     * Robotu testdən alırıq ki, EYNİ Chrome pəncərəsində işləyək.
      */
     public CatalogPage(WebDriver driver) {
-        this.driver = driver; // this.driver - переменная класса, driver - то, что передал тест
+        this.driver = driver; // testin verdiyi robotu yadda saxlayırıq
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    // ===== ДЕЙСТВИЯ: что можно сделать на странице =====
+    // ===== 2. HƏRƏKƏTLƏR: robot nə edə bilər? =====
 
-    /** Открывает каталог и ждёт, пока загрузятся товары. */
+    /** Mağazanı açır və mallar gələnə qədər gözləyir. */
     public void open(String url) {
-        driver.get(url);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(COUNTER));
+        driver.get(url); // səhifəni aç
+        wait.until(ExpectedConditions.visibilityOfElementLocated(COUNTER)); // yazı görünsün
     }
 
-    /** Выбирает категорию по названию, например "Books". */
+    /** Kateqoriya seçir. Məsələn: "Books" (kitablar). */
     public void chooseCategory(String name) {
-        // Категории приходят с сервера, поэтому ждём, пока нужная появится в списке.
+        // Kateqoriyalar bir az gec gəlir. Bizə lazım olan görünənə qədər gözləyirik.
         wait.until(ExpectedConditions.textToBePresentInElementLocated(CATEGORY, name));
-        WebElement oldCounter = driver.findElement(COUNTER);
-        // Select - класс Selenium для выпадающих списков.
-        new Select(driver.findElement(CATEGORY)).selectByVisibleText(name);
-        waitForNewList(oldCounter);
+        WebElement oldCounter = driver.findElement(COUNTER); // köhnə yazını yadda saxla
+        new Select(driver.findElement(CATEGORY)).selectByVisibleText(name); // siyahıdan seç
+        waitForNewList(oldCounter); // yeni mallar gəlsin
     }
 
     /**
-     * Выбирает сортировку.
-     * Возможные значения: price, -price, name, rating.
-     * Они взяты с сайта: <option value="price">Цена ↑</option>
+     * Malları sıraya düzür.
+     * Nə yazmaq olar: price (ucuzdan bahaya), -price (bahadan ucuza), name (ada görə), rating.
+     * Bu sözlər saytın kodundan götürülüb: <option value="price">
      */
     public void sortBy(String value) {
         WebElement oldCounter = driver.findElement(COUNTER);
@@ -80,17 +80,17 @@ public class CatalogPage {
         waitForNewList(oldCounter);
     }
 
-    /** Вводит цену "от" и "до" и нажимает кнопку с галочкой. */
+    /** İki xanaya qiymət yazır və ✓ düyməsinə basır. */
     public void setPrice(int min, int max) {
         WebElement oldCounter = driver.findElement(COUNTER);
-        // sendKeys печатает текст, поэтому число превращаем в строку.
+        // sendKeys = klaviaturada yaz. O, yalnız yazı qəbul edir, ona görə rəqəmi yazıya çeviririk.
         driver.findElement(MIN_PRICE).sendKeys(String.valueOf(min));
         driver.findElement(MAX_PRICE).sendKeys(String.valueOf(max));
-        driver.findElement(PRICE_BUTTON).click();
+        driver.findElement(PRICE_BUTTON).click(); // click = düyməyə bas
         waitForNewList(oldCounter);
     }
 
-    /** Нажимает сброс. На этом сайте он очищает цену, но оставляет категорию. */
+    /** Qiymət filtrini silir. Kateqoriya isə yerində qalır. */
     public void resetFilters() {
         WebElement oldCounter = driver.findElement(COUNTER);
         driver.findElement(RESET_BUTTON).click();
@@ -98,18 +98,19 @@ public class CatalogPage {
     }
 
     /**
-     * Переходит на следующую страницу каталога.
-     * Возвращает true, если перешли, и false, если мы уже на последней странице.
+     * Növbəti səhifəyə keçir, kitabın vərəqini çevirmək kimi.
+     * Cavab true = keçdim. Cavab false = bu, son səhifədir.
      */
     public boolean goToNextPage() {
-        // findElements (с буквой s) возвращает список. Если кнопки нет, список пустой, ошибки нет.
+        // findElements (sonunda "s" var) = hamısını tap. Heç nə yoxdursa, xəta vermir.
         List<WebElement> buttons = driver.findElements(NEXT_PAGE);
-        if (buttons.isEmpty() || !buttons.get(0).isEnabled()) { // ! означает "не"
+        // Düymə yoxdur VƏ YA basılmır? Deməli, son səhifədəyik. (|| = "və ya", ! = "deyil")
+        if (buttons.isEmpty() || !buttons.get(0).isEnabled()) {
             return false;
         }
-        WebElement button = buttons.get(0); // счёт начинается с 0, поэтому это первый элемент
+        WebElement button = buttons.get(0); // proqramda saymaq 0-dan başlayır: 0 = birinci
         WebElement oldCounter = driver.findElement(COUNTER);
-        // Кнопка внизу страницы, поэтому сначала прокручиваем к ней.
+        // Düymə səhifənin aşağısındadır. Əvvəl ora sürüşürük, sonra basırıq.
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView({block: 'center'})", button);
         button.click();
@@ -117,54 +118,54 @@ public class CatalogPage {
         return true;
     }
 
-    // ===== ДАННЫЕ: что сейчас видно на странице =====
+    // ===== 3. OXUMAQ: ekranda nə yazılıb? =====
 
-    /** Возвращает названия всех товаров на текущей странице. */
+    /** Bu səhifədəki bütün malların adlarını yığır. */
     public List<String> names() {
-        List<String> result = new ArrayList<>(); // пустой список, который сейчас заполним
-        for (WebElement element : driver.findElements(NAME)) { // для каждого названия на странице
-            result.add(element.getText());
+        List<String> result = new ArrayList<>(); // boş səbət
+        for (WebElement element : driver.findElements(NAME)) { // hər ad üçün bir-bir
+            result.add(element.getText()); // yazını oxu və səbətə at
         }
-        return result;
+        return result; // dolu səbəti geri ver
     }
 
-    /** Возвращает цены всех товаров на текущей странице в виде чисел. */
+    /** Bu səhifədəki bütün qiymətləri yığır. */
     public List<Double> prices() {
-        List<Double> result = new ArrayList<>();
+        List<Double> result = new ArrayList<>(); // Double = nöqtəli rəqəm, məsələn 13.9
         for (WebElement element : driver.findElements(PRICE)) {
-            result.add(toNumber(element.getText()));
+            result.add(toNumber(element.getText())); // "13.90 AZN" yazısını 13.9 edirik
         }
         return result;
     }
 
-    /** Возвращает число из надписи "Найдено: 34". */
+    /** "Найдено: 34" yazısından yalnız 34 rəqəmini götürür. */
     public int total() {
         String text = driver.findElement(COUNTER).getText();
-        return Integer.parseInt(text.replaceAll("[^0-9]", "")); // удаляем всё, кроме цифр
+        return Integer.parseInt(text.replaceAll("[^0-9]", "")); // rəqəmdən başqa hər şeyi sil
     }
 
-    /** Возвращает ссылку на первый товар. Она лежит в атрибуте href карточки. */
+    /** Birinci malın linkini verir. href = "bu kart hara aparır?" */
     public String firstProductLink() {
         return driver.findElement(CARD).getAttribute("href");
     }
 
-    // ===== ПОМОЩНИКИ =====
+    // ===== 4. KÖMƏKÇİLƏR =====
 
     /**
-     * Превращает текст "279.00 AZN" в число 279.0.
-     * Зачем: текст нельзя сравнить как цену ("100" как текст меньше, чем "20").
+     * "279.00 AZN" yazısını 279.0 rəqəminə çevirir.
+     * Niyə? Kompüter yazıları qiymət kimi müqayisə edə bilmir, rəqəmləri isə edə bilir.
      */
     public static double toNumber(String text) {
-        return Double.parseDouble(text.replaceAll("[^0-9.]", "")); // оставляем цифры и точку
+        return Double.parseDouble(text.replaceAll("[^0-9.]", "")); // yalnız rəqəm və nöqtə qalsın
     }
 
     /**
-     * Ждёт, пока старый список исчезнет и загрузится новый.
+     * Köhnə malların getməsini və yenilərinin gəlməsini gözləyir.
      *
-     * Зачем: после клика старые товары ещё мгновение видны, и тест мог бы проверить их.
-     * Поэтому до клика запоминаем старую надпись "Найдено", а после ждём:
-     *   1) stalenessOf - старой надписи больше нет на странице;
-     *   2) visibilityOf... - появилась новая.
+     * Niyə? Robot çox tezdir! Düyməyə basan kimi baxsa, hələ KÖHNƏ malları görə bilər.
+     * Ona görə iki şeyi gözləyirik:
+     *   1) stalenessOf    - köhnə yazı yox oldu
+     *   2) visibilityOf.. - yeni yazı göründü
      */
     private void waitForNewList(WebElement oldCounter) {
         wait.until(ExpectedConditions.stalenessOf(oldCounter));
