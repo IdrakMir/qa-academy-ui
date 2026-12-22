@@ -186,6 +186,40 @@ Bir test işləyəndə nə baş verir?
 | `guestCannotOpenCart` | Qonaq səbəti aça bilmir | Ünvanı və icazəni yoxlamaq |
 | `addChangeAndRemoveProduct` | Giriş, səbət, pul, silmək | Alıcının bütün yolu, `.env` faylı |
 
+## Süni intellektdən kömək istəyirsən?
+
+Olar! Amma bu layihədə o, **müəllim kimi** kömək edir: əvvəl 3 asan sual verir, sonra testi birlikdə yazırsınız. Məsələn: «Robot bu düyməni necə tapacaq?»
+
+Qaydalar [AGENTS.md](AGENTS.md) faylındadır. Onlar gizli deyil, özün oxuya bilərsən.
+
+## İşi müəllimə necə təhvil verirəm?
+
+**Bir dəfə, ən əvvəldə:**
+
+1. GitHub-da bu layihənin səhifəsində **Fork** düyməsinə bas. Layihənin öz surətin yaranacaq.
+2. **Öz surətini** yüklə. `SENIN-ADIN` yerinə GitHub adını yaz:
+
+   ```bash
+   git clone https://github.com/SENIN-ADIN/qa-academy-ui.git
+   ```
+
+3. Öz surətinin linkini müəllimə göndər.
+
+**Hər testdən sonra:**
+
+1. [LEARNING_JOURNAL.md](LEARNING_JOURNAL.md) faylını **öz əlinlə** doldur. Süni intellektə bu faylı dəyişmək qadağandır.
+2. Bu üç əmri yaz:
+
+   ```bash
+   git add .
+   git commit -m "Yeni test yazdim"
+   git push
+   ```
+
+Bu qədər! Müəllim sənin surətində bütün commit-ləri, onların vaxtını və gündəlikdəki dəyişiklikləri görür. Səhifəni başqaları da görə bilər, ona görə şəxsi məlumat yazma.
+
+Kömək aldığını yazmaq pis deyil. Müəllim testdən bir sətri izah etməyi xahiş edə bilər.
+
 ## Bir şey işləmir?
 
 | Nə yazılıb? | Nə etməli? |
