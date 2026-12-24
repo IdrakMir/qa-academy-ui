@@ -149,4 +149,12 @@ class EasyTest extends BaseTest { // extends = BaseTest-də nə varsa, burada da
         // getCurrentUrl = yuxarıdakı ünvan. Məsələn: .../products/34
         assertTrue(driver.getCurrentUrl().contains("/products/"));
     }
+    
+    @Test
+void loginPageTest() throws InterruptedException {
+    driver.get(baseUrl);
+}
+
+
+
 }
